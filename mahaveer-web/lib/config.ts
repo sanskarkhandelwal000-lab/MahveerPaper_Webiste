@@ -7,7 +7,8 @@ export const siteConfig = {
     "Since 1992, Mahaveer Papers has helped printers, designers, packaging converters and brands choose the right paper for every idea — curated global ranges, ready stock and practical print guidance.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://mahaveerpapers.com",
   contact: {
-    phones: ["080 49891846", "080 42100469"],
+    // Landlines removed: calls go to the head-office mobile
+    phones: [] as string[],
     // Calls go to the head-office mobile; WhatsApp chats go to the WhatsApp Business number that runs kora
     phone: "+91 81052 09002",
     whatsapp: "+91 91876 34069",

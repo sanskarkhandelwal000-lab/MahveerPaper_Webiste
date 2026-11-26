@@ -150,17 +150,15 @@ export function Footer() {
               <span className="h-px w-8 bg-brand-orange/50" aria-hidden="true" />
             </h3>
             <ul className="flex flex-col gap-4" role="list">
-              {siteConfig.contact.phones.map((phone) => (
-                <li key={phone}>
-                  <a
-                    href={`tel:${phone.replace(/\s/g, "")}`}
-                    className="group flex items-center gap-2 text-base text-[#D4D4D4] transition-colors hover:text-white"
-                  >
-                    <Phone className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:scale-110" />
-                    {phone}
-                  </a>
-                </li>
-              ))}
+              <li>
+                <a
+                  href={`tel:${siteConfig.contact.phone.replace(/\s/g, "")}`}
+                  className="group flex items-center gap-2 text-base text-[#D4D4D4] transition-colors hover:text-white"
+                >
+                  <Phone className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:scale-110" />
+                  M - {siteConfig.contact.phone.replace(/^\+91\s?/, "").replace(/\s/g, "")}
+                </a>
+              </li>
               {siteConfig.contact.emails.map((email) => (
                 <li key={email}>
                   <a
