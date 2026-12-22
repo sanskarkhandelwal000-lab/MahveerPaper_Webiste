@@ -21,13 +21,10 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
   );
 }
 
-function Chapter({ n, title, children }: { n: string; title: string; children: React.ReactNode }) {
+function Chapter({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="max-w-[400px]">
-      <div className="mb-6 flex items-baseline gap-4 border-b border-white/10 pb-5">
-        <span className="font-display text-[15px] italic text-brand-orange">{n}</span>
-        <span className="text-[11px] uppercase tracking-[0.32em] text-[#A9A39A]">/ 03</span>
-      </div>
+      <span className="mb-8 block h-px w-14 bg-brand-orange/70" aria-hidden="true" />
       <h3 className="mb-5 font-display text-[clamp(1.9rem,3vw,2.6rem)] font-normal leading-[1.05] tracking-[-0.01em] text-[#F4EFE7]">
         {title}
       </h3>
@@ -61,7 +58,7 @@ export function StoreGallery() {
         </div>
       </div>
 
-      {/* Chapter 01: the swatch library */}
+      {/* The swatch library */}
       <div className="relative section-padding pb-24 lg:pb-36">
         <div className="container-max grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
           <RevealImage
@@ -71,7 +68,7 @@ export function StoreGallery() {
             className="aspect-[4/5] lg:col-span-7"
           />
           <MotionDiv delay={0.1} className="lg:col-span-4 lg:col-start-9">
-            <Chapter n="01" title="The Swatch Library">
+            <Chapter title="The Swatch Library">
               Colours, weights and finishes, laid out side by side on the swatch wall, so the shade you
               imagined becomes a sheet you can hold.
             </Chapter>
@@ -79,11 +76,11 @@ export function StoreGallery() {
         </div>
       </div>
 
-      {/* Chapter 02: ready stock */}
+      {/* Ready stock */}
       <div className="relative section-padding pb-24 lg:pb-36">
         <div className="container-max grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
           <MotionDiv delay={0.1} className="order-2 lg:order-1 lg:col-span-4 lg:col-start-1">
-            <Chapter n="02" title="Ready Stock">
+            <Chapter title="Ready Stock">
               Behind the swatches, our paper and board is shelved by range and kept ready, so what you
               settle on is close at hand.
             </Chapter>
@@ -97,7 +94,7 @@ export function StoreGallery() {
         </div>
       </div>
 
-      {/* Chapter 03: full-bleed, cinematic */}
+      {/* The consultation room: full-bleed, cinematic */}
       <div className="relative">
         <RevealImage
           src="/images/mahaveer/store/store-cabin-wide.jpg"
@@ -109,10 +106,7 @@ export function StoreGallery() {
         <div className="absolute inset-x-0 bottom-0 section-padding pb-10 lg:pb-16">
           <MotionDiv className="container-max">
             <div className="max-w-[520px]">
-              <div className="mb-5 flex items-baseline gap-4">
-                <span className="font-display text-[15px] italic text-brand-orange">03</span>
-                <span className="text-[11px] uppercase tracking-[0.32em] text-[#CFC8BE]">/ 03</span>
-              </div>
+              <span className="mb-6 block h-px w-14 bg-brand-orange/70" aria-hidden="true" />
               <h3 className="font-display text-[clamp(1.9rem,3.4vw,3rem)] font-normal leading-[1.05] text-[#F4EFE7]">
                 The Consultation Room
               </h3>
