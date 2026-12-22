@@ -14,6 +14,7 @@ export const siteConfig = {
     whatsapp: "+91 91876 34069",
     emails: ["sales@mahaveerpapers.com", "mppapier@yahoo.co.in"],
   },
+  hours: "Mon–Sat, 10am–7pm",
   offices: [
     {
       name: "Mahaveer Papers Head Office (Bengaluru)",

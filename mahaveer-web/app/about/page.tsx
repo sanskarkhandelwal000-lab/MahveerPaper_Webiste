@@ -6,6 +6,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { About } from "@/components/home/About";
 import { FAQ } from "@/components/home/FAQ";
+import { StoreGallery } from "@/components/about/StoreGallery";
 import { MotionDiv } from "@/components/ui/MotionDiv";
 import { MotionSection } from "@/components/ui/MotionSection";
 import { companyFaqs } from "@/data/faqs";
@@ -285,6 +286,9 @@ export default function AboutPage() {
             </MotionDiv>
           </div>
         </MotionSection>
+
+        {/* ── VISIT US — the store, in four views ── */}
+        <StoreGallery />
 
         {/* ── FAQ — company-related questions only (revision brief) ── */}
         <FAQ
