@@ -18,7 +18,7 @@ const offices = [
     id: "bangalore",
     badge: "Head Office",
     name: "Mahaveer Papers – Head Office (Bengaluru)",
-    lines: ["Vasti Mall", "No.10, Cottonpet Main Road", "Bengaluru – 560053"],
+    lines: ["Vasti Mall", "No. 110, Cottonpet Main Road", "Bengaluru – 560053"],
     phone: "+91 81052 09002",
     phoneLabel: "Call Us Now",
     phoneHref: "tel:+918105209002",
@@ -27,7 +27,7 @@ const offices = [
     whatsappHref: "https://wa.me/919187634069",
     email: "mppapier@yahoo.co.in",
     emailLabel: "Email Us",
-    mapsQuery: "Mahaveer Papers, Vasti Mall, No.10 Cottonpet Main Road, Bengaluru 560053",
+    mapsQuery: "Mahaveer Papers, Vasti Mall, No. 110 Cottonpet Main Road, Bengaluru 560053",
   },
   {
     id: "ahmedabad",

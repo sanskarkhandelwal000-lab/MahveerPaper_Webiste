@@ -1,149 +1,183 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Clock, MapPin } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { MotionDiv } from "@/components/ui/MotionDiv";
-import { MotionSection } from "@/components/ui/MotionSection";
+import { RevealImage } from "@/components/about/RevealImage";
 import { siteConfig } from "@/lib/config";
 
 const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
   "Mahaveer Papers, Vasti Mall, Cottonpet Main Road, Bengaluru 560053"
 )}`;
 
-type Shot = {
-  src: string;
-  alt: string;
-  label: string;
-  caption: string;
-  sizes: string;
-  /** Layout slot on large screens, and reading order on phones. */
-  className: string;
-  position?: string;
-};
+// A whisper of paper grain over the dark ground, the way a printed lookbook feels.
+const GRAIN =
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E\")";
 
-// Four distinct views of the store: the swatch library, the cabin, the stock and the street front.
-const shots: Shot[] = [
-  {
-    src: "/images/mahaveer/store/store-swatch-wall.jpg",
-    alt: "Wall of slatted display racks holding paper swatches in a wide range of colours and textures",
-    label: "The Swatch Wall",
-    caption: "Shades, stocks and finishes, side by side",
-    sizes: "(max-width: 1024px) 100vw, 40vw",
-    className: "max-lg:order-1 aspect-[4/5] lg:col-span-5 lg:row-span-2 lg:aspect-auto",
-    position: "object-center",
-  },
-  {
-    src: "/images/mahaveer/store/store-cabin.jpg",
-    alt: "Mahaveer Papers consulting cabin with marble wall, display shelf and customer desks",
-    label: "Our Cabin",
-    caption: "Unhurried conversations over real samples",
-    sizes: "(max-width: 1024px) 100vw, 58vw",
-    className: "max-lg:order-2 aspect-[4/3] lg:col-span-7 lg:aspect-auto",
-    position: "object-center",
-  },
-  {
-    src: "/images/mahaveer/store/store-stock-aisle.jpg",
-    alt: "Tall white shelves of boxed paper stock arranged by range",
-    label: "Ready Stock",
-    caption: "Shelved by range, close at hand",
-    sizes: "(max-width: 1024px) 100vw, 29vw",
-    className: "max-lg:order-3 aspect-[4/5] lg:col-span-4 lg:aspect-auto",
-    position: "object-center",
-  },
-  {
-    src: "/images/mahaveer/store/store-signboard.jpg",
-    alt: "Mahaveer Papers signboard on the front of the Cottonpet building in Bengaluru",
-    label: "Find Us",
-    caption: "Vasti Mall, Cottonpet, Bengaluru",
-    sizes: "(max-width: 1024px) 100vw, 29vw",
-    className: "max-lg:order-4 aspect-[4/5] lg:col-span-3 lg:aspect-auto",
-    position: "object-[50%_60%]",
-  },
-];
+function Eyebrow({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.32em] text-brand-orange">
+      <span className="h-px w-10 bg-brand-orange/70" aria-hidden="true" />
+      {children}
+    </span>
+  );
+}
+
+function Chapter({ n, title, children }: { n: string; title: string; children: React.ReactNode }) {
+  return (
+    <div className="max-w-[400px]">
+      <div className="mb-6 flex items-baseline gap-4 border-b border-white/10 pb-5">
+        <span className="font-display text-[15px] italic text-brand-orange">{n}</span>
+        <span className="text-[11px] uppercase tracking-[0.32em] text-[#A9A39A]">/ 03</span>
+      </div>
+      <h3 className="mb-5 font-display text-[clamp(1.9rem,3vw,2.6rem)] font-normal leading-[1.05] tracking-[-0.01em] text-[#F4EFE7]">
+        {title}
+      </h3>
+      <p className="text-[16px] leading-[1.75] text-[#B9B3AA]">{children}</p>
+    </div>
+  );
+}
 
 export function StoreGallery() {
   return (
-    <MotionSection className="section-padding bg-white py-20 lg:py-28">
-      <div className="container-max">
-        <div className="mx-auto mb-12 max-w-3xl text-center lg:mb-16">
-          <MotionDiv>
-            <span className="chip mb-5 inline-flex">
-              <MapPin className="h-3.5 w-3.5" />
-              Visit Us
-            </span>
-          </MotionDiv>
-          <MotionDiv delay={0.08}>
-            <h2 className="mb-6 font-sans text-display-md font-medium text-brand-ink">
-              Step Inside <span className="text-brand-orange">Mahaveer Papers</span>
+    <section aria-labelledby="store-heading" className="relative overflow-hidden bg-[#0E1117] text-[#F4EFE7]">
+      <div className="pointer-events-none absolute inset-0 opacity-[0.05] mix-blend-overlay" style={{ backgroundImage: GRAIN }} aria-hidden="true" />
+
+      {/* Opening */}
+      <div className="relative section-padding pt-24 pb-16 lg:pt-36 lg:pb-24">
+        <div className="container-max grid gap-10 lg:grid-cols-12 lg:items-end">
+          <MotionDiv className="lg:col-span-7">
+            <Eyebrow>The Bengaluru Store</Eyebrow>
+            <h2 id="store-heading" className="mt-8 font-display text-[clamp(2.75rem,6vw,5.25rem)] font-normal leading-[0.98] tracking-[-0.02em]">
+              Step inside
+              <span className="block italic text-[#E9C9A8]">Mahaveer Papers.</span>
             </h2>
           </MotionDiv>
-          <MotionDiv delay={0.14}>
-            <p className="text-[18px] leading-[27px] text-brand-body">
-              Our Bengaluru store is arranged the way we work with customers: papers out in the
-              open, shades within reach, and every question answered with the sheet in your hand.
+          <MotionDiv delay={0.12} className="lg:col-span-4 lg:col-start-9">
+            <p className="text-[17px] leading-[1.75] text-[#B9B3AA]">
+              Paper is chosen by hand. Our store is laid out so you can see, touch and compare
+              every sheet before you decide, with our team beside you.
             </p>
-            <p className="mt-4 text-[18px] leading-[27px] text-brand-body">
-              Walk the swatch wall to compare colours, textures and finishes side by side, then see
-              the ready stock behind it. Our team is on hand to guide you from first idea to final
-              selection.
-            </p>
+            <p className="mt-6 text-[11px] uppercase tracking-[0.32em] text-[#8F897F]">Est. 1992 · Cottonpet, Bengaluru</p>
           </MotionDiv>
         </div>
-
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:grid-rows-[400px_380px] lg:gap-5">
-          {shots.map((s, i) => (
-            <MotionDiv key={s.src} delay={0.05 + i * 0.07} className={s.className}>
-              <figure className="group relative h-full w-full overflow-hidden rounded-2xl bg-[#0e1626] ring-1 ring-black/5">
-                <Image
-                  src={s.src}
-                  alt={s.alt}
-                  fill
-                  sizes={s.sizes}
-                  className={`object-cover ${s.position ?? "object-center"} transition-transform duration-[900ms] ease-out group-hover:scale-[1.04]`}
-                />
-                <div
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#0a0f1c]/80 via-[#0a0f1c]/25 to-transparent"
-                  aria-hidden="true"
-                />
-                <figcaption className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-                  <span className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-[#FFB27A]">
-                    {s.label}
-                  </span>
-                  <span className="mt-1 block font-display text-lg italic leading-snug text-white sm:text-xl">
-                    {s.caption}
-                  </span>
-                </figcaption>
-              </figure>
-            </MotionDiv>
-          ))}
-        </div>
-
-        <MotionDiv delay={0.1} className="mx-auto mt-10 flex max-w-3xl flex-col items-center gap-6 text-center lg:mt-14">
-          <ul className="flex flex-col items-center gap-2 text-[15px] text-brand-body sm:flex-row sm:gap-8" role="list">
-            <li className="flex items-center gap-2">
-              <MapPin className="h-4 w-4 shrink-0 text-brand-orange" />
-              Vasti Mall, Cottonpet Main Road, Bengaluru 560053
-            </li>
-            <li className="flex items-center gap-2">
-              <Clock className="h-4 w-4 shrink-0 text-brand-orange" />
-              {siteConfig.hours}
-            </li>
-          </ul>
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="btn-primary">
-              Get Directions
-              <span className="btn-icon-badge">
-                <ArrowRight className="h-4 w-4" />
-              </span>
-            </a>
-            <Link
-              href="/contact"
-              className="inline-flex items-center rounded-full border border-brand-ink/25 px-6 py-3 text-[16px] text-brand-ink transition-colors duration-300 hover:border-brand-orange hover:text-brand-orange focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2 lg:text-[18px]"
-            >
-              Plan Your Visit
-            </Link>
-          </div>
-        </MotionDiv>
       </div>
-    </MotionSection>
+
+      {/* Chapter 01: the swatch library */}
+      <div className="relative section-padding pb-24 lg:pb-36">
+        <div className="container-max grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
+          <RevealImage
+            src="/images/mahaveer/store/store-swatch-wall.jpg"
+            alt="The swatch wall at Mahaveer Papers: slatted racks holding paper swatches in a wide range of colours and textures"
+            sizes="(max-width: 1024px) 100vw, 55vw"
+            className="aspect-[4/5] lg:col-span-7"
+          />
+          <MotionDiv delay={0.1} className="lg:col-span-4 lg:col-start-9">
+            <Chapter n="01" title="The Swatch Library">
+              Colours, weights and finishes, laid out side by side on the swatch wall, so the shade you
+              imagined becomes a sheet you can hold.
+            </Chapter>
+          </MotionDiv>
+        </div>
+      </div>
+
+      {/* Chapter 02: ready stock */}
+      <div className="relative section-padding pb-24 lg:pb-36">
+        <div className="container-max grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
+          <MotionDiv delay={0.1} className="order-2 lg:order-1 lg:col-span-4 lg:col-start-1">
+            <Chapter n="02" title="Ready Stock">
+              Behind the swatches, our paper and board is shelved by range and kept ready, so what you
+              settle on is close at hand.
+            </Chapter>
+          </MotionDiv>
+          <RevealImage
+            src="/images/mahaveer/store/store-stock-aisle.jpg"
+            alt="Tall white shelves of boxed paper stock arranged by range"
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="order-1 aspect-[4/5] lg:order-2 lg:col-span-6 lg:col-start-7"
+          />
+        </div>
+      </div>
+
+      {/* Chapter 03: full-bleed, cinematic */}
+      <div className="relative">
+        <RevealImage
+          src="/images/mahaveer/store/store-cabin-wide.jpg"
+          alt="The consultation room at Mahaveer Papers, with warm cove lighting, marble walls and desks for customers"
+          sizes="100vw"
+          className="h-[62vh] min-h-[380px] max-h-[760px] w-full"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0E1117] via-[#0E1117]/35 to-transparent" aria-hidden="true" />
+        <div className="absolute inset-x-0 bottom-0 section-padding pb-10 lg:pb-16">
+          <MotionDiv className="container-max">
+            <div className="max-w-[520px]">
+              <div className="mb-5 flex items-baseline gap-4">
+                <span className="font-display text-[15px] italic text-brand-orange">03</span>
+                <span className="text-[11px] uppercase tracking-[0.32em] text-[#CFC8BE]">/ 03</span>
+              </div>
+              <h3 className="font-display text-[clamp(1.9rem,3.4vw,3rem)] font-normal leading-[1.05] text-[#F4EFE7]">
+                The Consultation Room
+              </h3>
+              <p className="mt-4 text-[16px] leading-[1.75] text-[#D6D0C7]">
+                A quiet space to sit with your brief, compare samples and decide with care.
+              </p>
+            </div>
+          </MotionDiv>
+        </div>
+      </div>
+
+      {/* Visit */}
+      <div className="relative section-padding py-24 lg:py-36">
+        <div className="container-max grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
+          <RevealImage
+            src="/images/mahaveer/store/store-signboard.jpg"
+            alt="The Mahaveer Papers signboard on the building in Cottonpet, Bengaluru"
+            sizes="(max-width: 1024px) 100vw, 40vw"
+            className="aspect-[4/5] lg:col-span-5"
+            imageClassName="object-[50%_55%]"
+          />
+          <MotionDiv delay={0.1} className="lg:col-span-6 lg:col-start-7">
+            <Eyebrow>Visit the Store</Eyebrow>
+            <h3 className="mt-8 font-display text-[clamp(2.2rem,4.2vw,3.6rem)] font-normal leading-[1.02] tracking-[-0.01em]">
+              Come and see the paper
+              <span className="block italic text-[#E9C9A8]">for yourself.</span>
+            </h3>
+
+            <dl className="mt-10 divide-y divide-white/10 border-y border-white/10">
+              {[
+                ["Address", "Vasti Mall, Cottonpet Main Road, Bengaluru 560053"],
+                ["Hours", siteConfig.hours],
+                ["Call", siteConfig.contact.phone],
+              ].map(([k, v]) => (
+                <div key={k} className="grid grid-cols-[96px_1fr] gap-4 py-4 sm:grid-cols-[120px_1fr]">
+                  <dt className="pt-0.5 text-[11px] uppercase tracking-[0.28em] text-[#8F897F]">{k}</dt>
+                  <dd className="text-[16px] leading-relaxed text-[#E7E1D8]">
+                    {k === "Call" ? (
+                      <a href={`tel:${v.replace(/\s/g, "")}`} className="transition-colors hover:text-brand-orange">{v}</a>
+                    ) : (
+                      v
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
+              <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="btn-light">
+                Get Directions
+                <span className="btn-icon-badge">
+                  <ArrowUpRight className="h-4 w-4" />
+                </span>
+              </a>
+              <Link
+                href="/contact"
+                className="group inline-flex items-center gap-2 border-b border-white/30 pb-1 text-[15px] tracking-wide text-[#E7E1D8] transition-colors hover:border-brand-orange hover:text-white"
+              >
+                Plan your visit
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+            </div>
+          </MotionDiv>
+        </div>
+      </div>
+    </section>
   );
 }
